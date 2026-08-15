@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { Capacitor } from '@capacitor/core'
 import {
   Activity, Archive, ArrowDownToLine, ArrowLeft, Bot, Check, ChevronDown, ChevronLeft,
   ChevronRight, CircleHelp, Clipboard, Code2, Copy, Cpu, Ellipsis, FileText, FolderOpen,
@@ -103,7 +104,11 @@ const readProviderSettings = (): ProviderSettings => {
   }
 }
 
-const requestBaseUrl = (baseUrl: string) => baseUrl.replace(/\/$/, '') === 'https://api.deepseek.com' ? '/api/deepseek' : baseUrl.replace(/\/$/, '')
+const requestBaseUrl = (baseUrl: string) => {
+  const normalized = baseUrl.replace(/\/$/, '')
+  if (normalized === 'https://api.deepseek.com') return Capacitor.isNativePlatform() ? normalized : '/api/deepseek'
+  return normalized
+}
 
 const fetchDeepSeekBalance = async (baseUrl: string, apiKey: string, signal?: AbortSignal): Promise<{ available: boolean; balances: BalanceInfo[] }> => {
   const endpoint = `${requestBaseUrl(baseUrl)}/user/balance`

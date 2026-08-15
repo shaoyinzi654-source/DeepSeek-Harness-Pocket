@@ -5,4 +5,8 @@ dist/
 !.env.example
 *.local
 npm-debug.log*
-
+.android-build-tools/
+android/.gradle/
+android/build/
+android/app/build/
+*.apk
